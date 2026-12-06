@@ -148,6 +148,7 @@
         "id": "@cinatra-ai/email-delivery-agent:output",
         "kind": "send-confirmation",
         "priority": 80,
+        "midRunHitl": true,
         "a2uiTranslator": "send-output",
         "component": {
           "entry": "./src/renderers/send-confirmation.tsx",
