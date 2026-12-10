@@ -29,11 +29,10 @@ const NAMES = [
   "SelectItem",
   "SelectTrigger",
   "SelectValue",
-  "Textarea",
 ] as const;
 
 describe("@cinatra-ai/design-primitives in this package's test run", () => {
-  it("resolves and serves the fifteen names the renderers import", async () => {
+  it("resolves and serves the fourteen names the renderers import", async () => {
     const shared = (await import("@cinatra-ai/design-primitives")) as Record<string, unknown>;
     const served = Object.fromEntries(
       NAMES.map((name) => {

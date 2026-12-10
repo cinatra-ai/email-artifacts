@@ -22,7 +22,6 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  Textarea,
 } from "../../tests/doubles/design-primitives";
 
 afterEach(() => cleanup());
@@ -57,12 +56,6 @@ describe("test double of @cinatra-ai/design-primitives", () => {
     fireEvent.change(text, { target: { value: "Hello again" } });
     expect(onChange).toHaveBeenCalledTimes(1);
     expect((screen.getByRole("spinbutton") as HTMLInputElement).value).toBe("4");
-  });
-
-  it("passes value through Textarea", () => {
-    render(<Textarea value="Body text" onChange={() => undefined} />);
-    expect(screen.getByRole("textbox").tagName).toBe("TEXTAREA");
-    expect(screen.getByDisplayValue("Body text")).toBeTruthy();
   });
 
   it("renders Checkbox with role checkbox and aria-checked, and reports the next state on click", () => {

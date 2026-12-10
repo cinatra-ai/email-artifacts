@@ -13,7 +13,7 @@
 // DELIBERATELY NOT A COPY of the product primitives. It carries no variant
 // table, no class strings and no `cn` call: copying those back would
 // reintroduce, under another name, the byte copies this package dropped. It
-// implements ONLY the fifteen frozen-list names the renderers of this package
+// implements ONLY the fourteen frozen-list names the renderers of this package
 // import, as plain elements with `data-slot` hooks and the real roles the
 // renderer tests reach for (button, textbox, checkbox, label text, the select
 // placeholder).
@@ -35,10 +35,6 @@ export function Button({ variant, size, asChild: _asChild, ...props }: ButtonPro
 
 export function Input(props: React.ComponentProps<"input">) {
   return <input data-slot="input" {...props} />;
-}
-
-export function Textarea(props: React.ComponentProps<"textarea">) {
-  return <textarea data-slot="textarea" {...props} />;
 }
 
 export function Label(props: React.ComponentProps<"label">) {

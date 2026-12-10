@@ -5,11 +5,10 @@ import { Button, Input, Label } from "@cinatra-ai/design-primitives";
 import type { FieldRendererProps } from "@cinatra-ai/sdk-ui/field-renderer-props";
 
 // Condition: registered from the manifest bindings (kind "follow-up-cadence"
-// — the follow-up agent's canonical ID, the older email-drafting compat ID,
-// and the bare alias) with strict matching — the host resolves this migrated
-// component through the generated field-renderer component map keyed by the
-// binding ids (@cinatra-ai/email-follow-up-agent:follow-up-cadence and
-// @cinatra-ai/email-drafting-agent:follow-up-cadence). The condition + kind
+// — the follow-up agent's canonical ID and the bare alias) with strict
+// matching — the host resolves this migrated component through the generated
+// field-renderer component map keyed by the binding id
+// (@cinatra-ai/email-follow-up-agent:follow-up-cadence). The condition + kind
 // floor stay host-side (register-default-renderers.ts).
 
 const ORDINALS = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th"];
