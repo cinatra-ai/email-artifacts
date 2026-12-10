@@ -5,7 +5,7 @@
 // contract publishes no package under it, and the contract module is React-free
 // by design, so its typed surface names the exports, not their component types.
 // A migrating package types the values it consumes against its own React types.
-// This file does that for the fourteen names the renderers of this package
+// This file does that for the six names the renderers of this package
 // import, for a standalone `tsc` of this package only.
 //
 // WHY IT LIVES UNDER `src/__tests__/fixtures/` AND NOWHERE ELSE. An ambient
@@ -35,24 +35,7 @@ declare module "@cinatra-ai/design-primitives" {
   type Props<T extends keyof import("react").JSX.IntrinsicElements> =
     import("react").ComponentProps<T>;
 
-  export const Button: (
-    props: Props<"button"> & { variant?: string; size?: string; asChild?: boolean },
-  ) => El;
-  export const Input: (props: Props<"input">) => El;
   export const Label: (props: Props<"label">) => El;
-  export const Checkbox: (
-    props: Omit<Props<"button">, "value" | "onChange"> & {
-      checked?: boolean | "indeterminate";
-      defaultChecked?: boolean;
-      onCheckedChange?: (checked: boolean | "indeterminate") => void;
-      value?: string;
-    },
-  ) => El;
-  export const Field: (props: Props<"div">) => El;
-  export const FieldLabel: (props: Props<"label">) => El;
-  export const InputGroup: (props: Props<"div">) => El;
-  export const InputGroupAddon: (props: Props<"div"> & { align?: string }) => El;
-  export const InputGroupInput: (props: Props<"input">) => El;
   export const Select: (props: {
     children?: import("react").ReactNode;
     value?: string;

@@ -109,26 +109,9 @@ function declaredIn(field: unknown): string[] {
   return [];
 }
 
-/** The fourteen names the renderers take from the host-shared module, per renderer. */
+/** The six names the renderers take from the host-shared module, per renderer. */
 const SHARED_IMPORTS: Record<string, string[]> = {
-  "follow-up-cadence.tsx": ["Button", "Input", "Label"],
   "gmail-sender.tsx": ["Label", "Select", "SelectContent", "SelectItem", "SelectTrigger", "SelectValue"],
-  "test-delivery-input.tsx": [
-    "Button",
-    "Checkbox",
-    "Field",
-    "FieldLabel",
-    "Input",
-    "InputGroup",
-    "InputGroupAddon",
-    "InputGroupInput",
-    "Label",
-    "Select",
-    "SelectContent",
-    "SelectItem",
-    "SelectTrigger",
-    "SelectValue",
-  ],
 };
 
 /** The names a file imports from `spec`, across every import statement naming it. */
@@ -189,7 +172,7 @@ describe("host-shared design primitives: no product-primitive copies", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("takes exactly its fourteen primitive names from the host-shared module, renderer by renderer", () => {
+  it("takes exactly its six primitive names from the host-shared module, renderer by renderer", () => {
     const actual: Record<string, string[]> = {};
     for (const file of Object.keys(SHARED_IMPORTS)) {
       const contents = readFileSync(path.join(SRC, "renderers", file), "utf8");
@@ -199,7 +182,7 @@ describe("host-shared design primitives: no product-primitive copies", () => {
       Object.entries(SHARED_IMPORTS).map(([file, names]) => [file, [...names].sort()]),
     );
     expect(actual).toEqual(expected);
-    expect(new Set(Object.values(SHARED_IMPORTS).flat()).size).toBe(14);
+    expect(new Set(Object.values(SHARED_IMPORTS).flat()).size).toBe(6);
   });
 
   it("imports the host-shared module from the renderers only", () => {
