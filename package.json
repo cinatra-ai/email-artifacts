@@ -11,7 +11,6 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./src/renderers/campaign-recipients-review": "./src/renderers/campaign-recipients-review.tsx",
     "./src/renderers/detail": "./src/renderers/detail.tsx",
     "./src/renderers/follow-up-cadence": "./src/renderers/follow-up-cadence.tsx",
     "./src/renderers/gmail-sender": "./src/renderers/gmail-sender.tsx",
@@ -60,16 +59,6 @@
       }
     ],
     "fieldRenderers": [
-      {
-        "id": "@cinatra-ai/email-recipient-selection-agent:campaign-recipients-review",
-        "kind": "campaign-recipients-review",
-        "priority": 80,
-        "midRunHitl": true,
-        "component": {
-          "entry": "./src/renderers/campaign-recipients-review.tsx",
-          "propsApiVersion": 1
-        }
-      },
       {
         "id": "@cinatra-ai/email-follow-up-agent:follow-up-cadence",
         "kind": "follow-up-cadence",
