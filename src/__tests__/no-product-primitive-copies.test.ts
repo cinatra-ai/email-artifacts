@@ -111,7 +111,6 @@ function declaredIn(field: unknown): string[] {
 
 /** The fourteen names the renderers take from the host-shared module, per renderer. */
 const SHARED_IMPORTS: Record<string, string[]> = {
-  "campaign-recipients-review.tsx": ["Button"],
   "follow-up-cadence.tsx": ["Button", "Input", "Label"],
   "gmail-sender.tsx": ["Label", "Select", "SelectContent", "SelectItem", "SelectTrigger", "SelectValue"],
   "test-delivery-input.tsx": [
