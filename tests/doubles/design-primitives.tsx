@@ -13,88 +13,17 @@
 // DELIBERATELY NOT A COPY of the product primitives. It carries no variant
 // table, no class strings and no `cn` call: copying those back would
 // reintroduce, under another name, the byte copies this package dropped. It
-// implements ONLY the fourteen frozen-list names the renderers of this package
+// implements ONLY the six frozen-list names the renderers of this package
 // import, as plain elements with `data-slot` hooks and the real roles the
-// renderer tests reach for (button, textbox, checkbox, label text, the select
-// placeholder).
+// renderer tests reach for (label text, the select placeholder).
 //
 // It lives OUTSIDE src/ so it can never be mistaken for package source, and
 // outside the package's published `files` set.
 
 import * as React from "react";
 
-type ButtonProps = React.ComponentProps<"button"> & {
-  variant?: string;
-  size?: string;
-  asChild?: boolean;
-};
-
-export function Button({ variant, size, asChild: _asChild, ...props }: ButtonProps) {
-  return <button data-slot="button" data-variant={variant} data-size={size} {...props} />;
-}
-
-export function Input(props: React.ComponentProps<"input">) {
-  return <input data-slot="input" {...props} />;
-}
-
 export function Label(props: React.ComponentProps<"label">) {
   return <label data-slot="label" {...props} />;
-}
-
-type CheckboxProps = Omit<React.ComponentProps<"button">, "value" | "onChange"> & {
-  checked?: boolean | "indeterminate";
-  defaultChecked?: boolean;
-  onCheckedChange?: (checked: boolean) => void;
-  value?: string;
-};
-
-export function Checkbox({
-  checked,
-  defaultChecked: _defaultChecked,
-  onCheckedChange,
-  value,
-  name,
-  onClick,
-  ...props
-}: CheckboxProps) {
-  const isChecked = checked === true;
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      data-slot="checkbox"
-      aria-checked={checked === "indeterminate" ? "mixed" : isChecked}
-      data-name={name}
-      data-value={value}
-      onClick={(event) => {
-        onClick?.(event);
-        if (!props.disabled) onCheckedChange?.(!isChecked);
-      }}
-      {...props}
-    />
-  );
-}
-
-export function Field(props: React.ComponentProps<"div">) {
-  return <div data-slot="field" {...props} />;
-}
-
-export function FieldLabel(props: React.ComponentProps<"label">) {
-  return <label data-slot="field-label" {...props} />;
-}
-
-export function InputGroup(props: React.ComponentProps<"div">) {
-  return <div data-slot="input-group" {...props} />;
-}
-
-type InputGroupAddonProps = React.ComponentProps<"div"> & { align?: string };
-
-export function InputGroupAddon({ align, ...props }: InputGroupAddonProps) {
-  return <div data-slot="input-group-addon" data-align={align} {...props} />;
-}
-
-export function InputGroupInput(props: React.ComponentProps<"input">) {
-  return <input data-slot="input-group-control" {...props} />;
 }
 
 type SelectProps = {

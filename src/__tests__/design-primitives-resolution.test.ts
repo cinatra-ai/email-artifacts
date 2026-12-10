@@ -15,14 +15,6 @@
 import { describe, expect, it } from "vitest";
 
 const NAMES = [
-  "Button",
-  "Checkbox",
-  "Field",
-  "FieldLabel",
-  "Input",
-  "InputGroup",
-  "InputGroupAddon",
-  "InputGroupInput",
   "Label",
   "Select",
   "SelectContent",
@@ -32,7 +24,7 @@ const NAMES = [
 ] as const;
 
 describe("@cinatra-ai/design-primitives in this package's test run", () => {
-  it("resolves and serves the fourteen names the renderers import", async () => {
+  it("resolves and serves the six names the renderers import", async () => {
     const shared = (await import("@cinatra-ai/design-primitives")) as Record<string, unknown>;
     const served = Object.fromEntries(
       NAMES.map((name) => {
