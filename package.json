@@ -16,7 +16,6 @@
     "./src/renderers/email-drafts-review": "./src/renderers/email-drafts-review.tsx",
     "./src/renderers/follow-up-cadence": "./src/renderers/follow-up-cadence.tsx",
     "./src/renderers/gmail-sender": "./src/renderers/gmail-sender.tsx",
-    "./src/renderers/list-picker": "./src/renderers/list-picker.ts",
     "./src/renderers/list-row": "./src/renderers/list-row.tsx",
     "./src/renderers/send-confirmation": "./src/renderers/send-confirmation.tsx",
     "./src/renderers/test-delivery-input": "./src/renderers/test-delivery-input.tsx"
@@ -116,22 +115,6 @@
         "priority": 100,
         "component": {
           "entry": "./src/renderers/gmail-sender.tsx",
-          "propsApiVersion": 1
-        }
-      },
-      {
-        "id": "@cinatra-ai/email-outreach-agent:list-picker",
-        "kind": "list-picker",
-        "priority": 90,
-        "params": {
-          "selection": "multiple",
-          "minSelected": 1,
-          "question": "Which views or lists in your CRM should this run take its recipients from?",
-          "emptyState": "There are no views or lists in Twenty CRM to pick from yet. Create one in Twenty CRM.",
-          "refreshValue": "refresh"
-        },
-        "component": {
-          "entry": "./src/renderers/list-picker.ts",
           "propsApiVersion": 1
         }
       },
