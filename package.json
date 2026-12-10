@@ -13,7 +13,6 @@
     ".": "./src/index.ts",
     "./src/renderers/campaign-recipients-review": "./src/renderers/campaign-recipients-review.tsx",
     "./src/renderers/detail": "./src/renderers/detail.tsx",
-    "./src/renderers/email-drafts-review": "./src/renderers/email-drafts-review.tsx",
     "./src/renderers/follow-up-cadence": "./src/renderers/follow-up-cadence.tsx",
     "./src/renderers/gmail-sender": "./src/renderers/gmail-sender.tsx",
     "./src/renderers/list-row": "./src/renderers/list-row.tsx",
@@ -62,41 +61,12 @@
     ],
     "fieldRenderers": [
       {
-        "id": "@cinatra-ai/email-drafting-agent:email-drafts-review",
-        "kind": "email-drafts-review",
-        "priority": 80,
-        "midRunHitl": true,
-        "component": {
-          "entry": "./src/renderers/email-drafts-review.tsx",
-          "propsApiVersion": 1
-        }
-      },
-      {
-        "id": "@cinatra-ai/email-follow-up-agent:email-drafts-review",
-        "kind": "email-drafts-review",
-        "priority": 80,
-        "midRunHitl": true,
-        "component": {
-          "entry": "./src/renderers/email-drafts-review.tsx",
-          "propsApiVersion": 1
-        }
-      },
-      {
         "id": "@cinatra-ai/email-recipient-selection-agent:campaign-recipients-review",
         "kind": "campaign-recipients-review",
         "priority": 80,
         "midRunHitl": true,
         "component": {
           "entry": "./src/renderers/campaign-recipients-review.tsx",
-          "propsApiVersion": 1
-        }
-      },
-      {
-        "id": "@cinatra-ai/email-drafting-agent:follow-up-cadence",
-        "kind": "follow-up-cadence",
-        "priority": 90,
-        "component": {
-          "entry": "./src/renderers/follow-up-cadence.tsx",
           "propsApiVersion": 1
         }
       },
