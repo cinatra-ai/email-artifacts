@@ -2,15 +2,9 @@ name: ci
 
 # Standalone CI for an extracted Cinatra extension repo.
 #
-# This is the baseline gate applied to EVERY extracted extension. Kind-specific
-# gates are appended to the `kind-gates` job per the extension's `cinatra.kind`:
-#   - workflow  -> package shape + cinatra/workflow.bpmn sanity
-#   - agent     -> cinatra/oas.json retired-primitive scan
-# Both run the self-contained, zero-dependency `extension-kind-gate.mjs` shipped
-# in this repo (plain `node`, no @cinatra-ai dependency) so CI passes even before
-# the @cinatra-ai registry is reachable. The extraction script appends those
-# steps when it materializes the repo; the placeholder step below documents the
-# contract for kinds with no extra gate.
+# This is the baseline gate applied to EVERY extracted extension. The shared
+# extension conformance check runs from its own workflow
+# (extension-conformance-gate.yml).
 
 on:
   push:
