@@ -12,9 +12,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./src/renderers/detail": "./src/renderers/detail.tsx",
-    "./src/renderers/gmail-sender": "./src/renderers/gmail-sender.tsx",
-    "./src/renderers/list-row": "./src/renderers/list-row.tsx",
-    "./src/renderers/send-confirmation": "./src/renderers/send-confirmation.tsx"
+    "./src/renderers/list-row": "./src/renderers/list-row.tsx"
   },
   "peerDependencies": {
     "@cinatra-ai/sdk-extensions": "*",
@@ -54,28 +52,6 @@
           "range": "*"
         },
         "requirement": "required"
-      }
-    ],
-    "fieldRenderers": [
-      {
-        "id": "@cinatra-ai/email-outreach-agent:gmail-sender",
-        "kind": "gmail-sender",
-        "priority": 100,
-        "component": {
-          "entry": "./src/renderers/gmail-sender.tsx",
-          "propsApiVersion": 1
-        }
-      },
-      {
-        "id": "@cinatra-ai/email-delivery-agent:output",
-        "kind": "send-confirmation",
-        "priority": 80,
-        "midRunHitl": true,
-        "a2uiTranslator": "send-output",
-        "component": {
-          "entry": "./src/renderers/send-confirmation.tsx",
-          "propsApiVersion": 1
-        }
       }
     ],
     "artifact": {

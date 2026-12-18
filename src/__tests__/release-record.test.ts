@@ -44,10 +44,14 @@ const SECTION_BODY = [
   "- Remove the radix-ui and class-variance-authority dependencies, which only the copies used.",
 ];
 
-/** The first `## ` heading of the changelog and the non-blank lines of its section. */
+/**
+ * The first released `## ` heading of the changelog and the non-blank lines of
+ * its section. An `## Unreleased` section above it is a list of later changes
+ * and is skipped here.
+ */
 function firstSection(text: string): { heading: string | undefined; body: string[] } {
   const lines = text.split(/\r?\n/);
-  const start = lines.findIndex((line) => line.startsWith("## "));
+  const start = lines.findIndex((line) => line.startsWith("## ") && line !== "## Unreleased");
   if (start === -1) return { heading: undefined, body: [] };
   const rest = lines.slice(start + 1);
   const end = rest.findIndex((line) => line.startsWith("## "));

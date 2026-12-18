@@ -4,6 +4,8 @@ The merged email artifacts pack for Cinatra. It holds the reusable body of an em
 
 Install this pack via the Cinatra marketplace. Once installed, upload a Markdown or plain-text file to the library and the declared `email-body-matcher` skill classifies message-shaped documents as an email body automatically (confidence floor 0.7); the sent-email, received-reply, and recipient records are written by the email send and reply-watching machinery during a campaign run. Recipient snapshots are minimal, run-scoped delivery targets — never a person or contact record — and their addresses are kept out of the derived search index. For local development, run `node extension-kind-gate.mjs --package-root .` at the repo root and confirm zero errors before submitting to the marketplace.
 
+The pack ships no agent step screens. It declares no `cinatra.fieldRenderers`: the application draws an agent's steps from their own data, and this package supplies only the artifact displays (the mail detail pane and the library-row glyph).
+
 ## Works with
 
 - Email Drafting agent

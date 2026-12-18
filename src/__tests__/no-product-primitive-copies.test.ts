@@ -109,22 +109,6 @@ function declaredIn(field: unknown): string[] {
   return [];
 }
 
-/** The six names the renderers take from the host-shared module, per renderer. */
-const SHARED_IMPORTS: Record<string, string[]> = {
-  "gmail-sender.tsx": ["Label", "Select", "SelectContent", "SelectItem", "SelectTrigger", "SelectValue"],
-};
-
-/** The names a file imports from `spec`, across every import statement naming it. */
-function namesImportedFrom(contents: string, spec: string): string[] {
-  const escaped = spec.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
-  const re = new RegExp(`import\\s*(?:type\\s+)?\\{([^}]*)\\}\\s*from\\s*["']${escaped}["']`, "g");
-  return [...contents.matchAll(re)]
-    .flatMap((m) => m[1].split(","))
-    .map((name) => name.trim().replace(/^type\s+/, "").split(/\s+as\s+/)[0])
-    .filter((name) => name !== "")
-    .sort();
-}
-
 describe("host-shared design primitives: no product-primitive copies", () => {
   it("keeps no byte copy of a product primitive in the ui components folder", () => {
     const uiDir = path.join(SRC, "components", "ui");
@@ -172,26 +156,13 @@ describe("host-shared design primitives: no product-primitive copies", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("takes exactly its six primitive names from the host-shared module, renderer by renderer", () => {
-    const actual: Record<string, string[]> = {};
-    for (const file of Object.keys(SHARED_IMPORTS)) {
-      const contents = readFileSync(path.join(SRC, "renderers", file), "utf8");
-      actual[file] = namesImportedFrom(contents, SHARED_MODULE);
-    }
-    const expected = Object.fromEntries(
-      Object.entries(SHARED_IMPORTS).map(([file, names]) => [file, [...names].sort()]),
-    );
-    expect(actual).toEqual(expected);
-    expect(new Set(Object.values(SHARED_IMPORTS).flat()).size).toBe(6);
-  });
-
-  it("imports the host-shared module from the renderers only", () => {
+  it("imports the host-shared module in no source file: the pack ships no step screen that needs it", () => {
     const importers = everyFile(SRC)
       .filter((file) => !file.includes(`${path.sep}__tests__${path.sep}`))
       .filter((file) => specifiersOf(readFileSync(file, "utf8")).some((s) => basePackageOf(s) === SHARED_MODULE))
       .map((file) => path.relative(SRC, file).split(path.sep).join("/"))
       .sort();
-    expect(importers).toEqual(Object.keys(SHARED_IMPORTS).map((file) => `renderers/${file}`).sort());
+    expect(importers).toEqual([]);
   });
 
   it("keeps the ambient declaration of the virtual id out of the host's program", () => {
