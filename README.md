@@ -6,6 +6,8 @@ Install this pack via the Cinatra marketplace. Once installed, upload a Markdown
 
 The pack ships no agent step screens. It declares no `cinatra.fieldRenderers`: the application draws an agent's steps from their own data, and this package supplies only the artifact displays (the mail detail pane and the library-row glyph).
 
+The pack ships no agent step screens. It declares no `cinatra.fieldRenderers`: the application draws an agent's steps from their own data, and this package supplies only the artifact displays (the mail detail pane and the library-row glyph).
+
 ## Works with
 
 - Email Drafting agent
