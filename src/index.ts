@@ -137,6 +137,9 @@ export const emailArtifactsManifest: SemanticArtifactManifest = {
             type: "string",
             minLength: 1,
           },
+          providerPackageName: {
+            type: "string",
+          },
           fromEmail: {
             type: "string",
           },
@@ -155,6 +158,9 @@ export const emailArtifactsManifest: SemanticArtifactManifest = {
           providerThreadId: {
             type: "string",
           },
+          threadId: {
+            type: "string",
+          },
           internetMessageId: {
             type: "string",
           },
@@ -171,6 +177,12 @@ export const emailArtifactsManifest: SemanticArtifactManifest = {
           runId: {
             type: "string",
           },
+          submissionId: {
+            type: "string",
+          },
+          draftId: {
+            type: "string",
+          },
         },
         required: [
           "auditId",
@@ -181,6 +193,7 @@ export const emailArtifactsManifest: SemanticArtifactManifest = {
           "providerMessageId",
           "sentAt",
         ],
+        "x-cinatra-identity": ["idempotencyKey"],
         additionalProperties: true,
       },
     },
