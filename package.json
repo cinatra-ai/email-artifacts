@@ -123,11 +123,13 @@
               "auditId": { "type": "string", "minLength": 1 },
               "idempotencyKey": { "type": "string", "minLength": 1 },
               "connectorId": { "type": "string", "minLength": 1 },
+              "providerPackageName": { "type": "string" },
               "fromEmail": { "type": "string" },
               "toEmail": { "type": "string", "minLength": 1 },
               "subject": { "type": "string", "minLength": 1 },
               "providerMessageId": { "type": "string", "minLength": 1 },
               "providerThreadId": { "type": "string" },
+              "threadId": { "type": "string" },
               "internetMessageId": { "type": "string" },
               "sentAt": { "type": "string", "minLength": 1 },
               "campaignId": { "type": "string" },
@@ -143,6 +145,7 @@
               "providerMessageId",
               "sentAt"
             ],
+            "x-cinatra-identity": ["idempotencyKey"],
             "additionalProperties": true
           }
         },
