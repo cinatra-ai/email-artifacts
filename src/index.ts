@@ -177,6 +177,12 @@ export const emailArtifactsManifest: SemanticArtifactManifest = {
           runId: {
             type: "string",
           },
+          submissionId: {
+            type: "string",
+          },
+          draftId: {
+            type: "string",
+          },
         },
         required: [
           "auditId",

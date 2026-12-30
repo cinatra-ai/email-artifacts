@@ -24,9 +24,29 @@ describe("the sent-mail claim's identity declaration", () => {
     expect(Object.hasOwn(shipped?.properties ?? {}, "idempotencyKey")).toBe(true);
   });
 
-  it("names every field the application writes on a sent record", () => {
-    for (const field of ["providerPackageName", "threadId"]) {
-      expect(shipped?.properties?.[field]).toEqual({ type: "string" });
+  it("names every field the application writes on a sent record, each as text", () => {
+    const written = [
+      "auditId",
+      "idempotencyKey",
+      "connectorId",
+      "providerPackageName",
+      "fromEmail",
+      "toEmail",
+      "subject",
+      "providerMessageId",
+      "providerThreadId",
+      "internetMessageId",
+      "sentAt",
+      "threadId",
+      "campaignId",
+      "contactId",
+      "runId",
+      "submissionId",
+      "draftId",
+    ];
+    expect(Object.keys(shipped?.properties ?? {}).sort()).toEqual([...written].sort());
+    for (const field of written) {
+      expect(shipped?.properties?.[field]?.type, field).toBe("string");
     }
   });
 
