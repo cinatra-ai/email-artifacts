@@ -30,5 +30,5 @@ jobs:
     # frozen to its commit SHA; the v0.0.0-main.<sha> pre-release comment keeps
     # the org actions-pinned-gate's `# vX.Y.Z` contract satisfied until that
     # repo cuts a real tag.
-    uses: cinatra-ai/.github/.github/workflows/reusable-extension-release.yml@1e4448a75dc27b7be4d52ac3ce0734fa7c766957 # v0.1.1
+    uses: cinatra-ai/.github/.github/workflows/reusable-extension-release.yml@59ee18609cc83895c99a9d6c44b9006c41a770dc # v0.1.1-next.59ee186
     secrets: inherit
